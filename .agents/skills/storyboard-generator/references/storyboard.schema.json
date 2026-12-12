@@ -1,0 +1,418 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The Curious Recap storyboard v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "documentary_name",
+    "section",
+    "aspect_ratio",
+    "visual_style",
+    "assumptions",
+    "factual_concerns",
+    "missing_references",
+    "scenes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "documentary_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "title",
+        "narration_duration_seconds",
+        "timing_status",
+        "timecode_basis"
+      ],
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "narration_duration_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "timing_status": {
+          "enum": [
+            "actual",
+            "estimated",
+            "mixed"
+          ]
+        },
+        "timecode_basis": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      }
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*:[1-9][0-9]*$"
+    },
+    "visual_style": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "factual_concerns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "missing_references": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scene_id",
+          "title",
+          "recommended_clip_duration_seconds",
+          "narration_duration_seconds",
+          "timing_status",
+          "start_timecode",
+          "end_timecode",
+          "narration",
+          "visual_idea",
+          "scene_type",
+          "generation_risk",
+          "recommended_production_route",
+          "image_generation_eligible",
+          "image_prompt",
+          "reference_image_paths",
+          "character_ids",
+          "character_consistency_notes",
+          "environment_ids",
+          "environment_consistency_notes",
+          "grok_animation_prompt",
+          "flow_animation_prompt",
+          "editing_instructions",
+          "transition_instructions",
+          "text_overlays",
+          "archival_reference_requirements",
+          "alternative_visual_treatment"
+        ],
+        "properties": {
+          "scene_id": {
+            "type": "string",
+            "pattern": "^S[1-9][0-9]*-(0[1-9]|[1-9][0-9]+)$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recommended_clip_duration_seconds": {
+            "type": "integer",
+            "enum": [
+              6,
+              10,
+              15
+            ]
+          },
+          "narration_duration_seconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "timing_status": {
+            "enum": [
+              "actual",
+              "estimated",
+              "mixed"
+            ]
+          },
+          "start_timecode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]\\.[0-9]{3}$"
+          },
+          "end_timecode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]\\.[0-9]{3}$"
+          },
+          "narration": {
+            "type": "string"
+          },
+          "visual_idea": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scene_type": {
+            "enum": [
+              "AI illustration",
+              "Authentic archival photograph",
+              "Contemporary photograph",
+              "Historical dramatization",
+              "Symbolic illustration",
+              "Mixed AI and archival",
+              "Existing footage reuse",
+              "Chapter title card",
+              "Channel outro"
+            ]
+          },
+          "generation_risk": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "level",
+              "reason"
+            ],
+            "properties": {
+              "level": {
+                "enum": [
+                  "Low generation uncertainty",
+                  "Moderate generation uncertainty",
+                  "High generation uncertainty",
+                  "Sensitive subject requiring careful visual treatment"
+                ]
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "level": {
+                      "const": "Low generation uncertainty"
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "recommended_production_route": {
+            "type": "string",
+            "minLength": 1
+          },
+          "image_generation_eligible": {
+            "type": "boolean"
+          },
+          "image_prompt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "reference_image_paths": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "character_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "character_consistency_notes": {
+            "type": "string",
+            "minLength": 1
+          },
+          "environment_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "environment_consistency_notes": {
+            "type": "string",
+            "minLength": 1
+          },
+          "grok_animation_prompt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "flow_animation_prompt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "editing_instructions": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transition_instructions": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "text_overlays": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "archival_reference_requirements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "asset_description",
+                "source_url",
+                "provenance",
+                "identifier",
+                "rights_status",
+                "evidence_status",
+                "notes"
+              ],
+              "properties": {
+                "asset_description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "provenance": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "identifier": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "rights_status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "evidence_status": {
+                  "enum": [
+                    "verified",
+                    "unverified",
+                    "research required"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "alternative_visual_treatment": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "image_generation_eligible": {
+                  "const": true
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "image_prompt": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "scene_type": {
+                  "not": {
+                    "enum": [
+                      "Authentic archival photograph",
+                      "Contemporary photograph",
+                      "Existing footage reuse"
+                    ]
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "image_prompt": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    }
+  }
+}

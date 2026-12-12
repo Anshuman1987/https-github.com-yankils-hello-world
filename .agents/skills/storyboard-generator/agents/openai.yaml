@@ -1,0 +1,4 @@
+interface:
+  display_name: "Storyboard Generator"
+  short_description: "Review storyboards and generate approved scene stills"
+  default_prompt: "Use $storyboard-generator to storyboard my approved script for review before generating scene stills."

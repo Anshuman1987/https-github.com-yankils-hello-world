@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0.0",
+  "documentary_name": "The Harbor Beacon",
+  "section": {
+    "number": 2,
+    "title": "At Dusk",
+    "narration_duration_seconds": 12,
+    "timing_status": "estimated",
+    "timecode_basis": "section-relative"
+  },
+  "aspect_ratio": "16:9",
+  "visual_style": "Cinematic hand-painted 2D historical documentary illustration for reconstructed imagery.",
+  "assumptions": [
+    "Fictional harbor and keeper used for this test.",
+    "Scene timings estimated at approximately 140 spoken words per minute with a short paragraph pause. Timecodes are estimated section-relative."
+  ],
+  "factual_concerns": [],
+  "missing_references": [
+    "No approved visual references supplied.",
+    "An archival harbor view and its usage rights remain to be verified."
+  ],
+  "scenes": [
+    {
+      "scene_id": "S2-01",
+      "title": "Checking the lamp",
+      "recommended_clip_duration_seconds": 6,
+      "narration_duration_seconds": 6,
+      "timing_status": "estimated",
+      "start_timecode": "00:00:00.000",
+      "end_timecode": "00:00:06.000",
+      "narration": "Before the harbor beacon was lit, a keeper checked the lamp at dusk.\n\n",
+      "visual_idea": "Show the keeper's routine through the lamp hardware and his attentive posture.",
+      "scene_type": "Historical dramatization",
+      "generation_risk": {
+        "level": "Moderate generation uncertainty",
+        "reason": "The lamp fittings and the keeper's hand could merge or drift."
+      },
+      "recommended_production_route": "Generate a neutral historical illustration as an openly identified reconstruction.",
+      "image_generation_eligible": true,
+      "image_prompt": "16:9 landscape, cinematic hand-painted 2D historical documentary illustration of a fictional late-19th-century British coastal harbor beacon. In a cramped stone lantern room, a weathered keeper about 50 years old with a narrow face, short graying hair and a trimmed gray beard leans toward an unlit brass oil lamp. He wears a charcoal wool coat and plain linen shirt, with no jewelry. Place the lamp and its distinct fittings in the foreground, the keeper's profile and resting hands in the middle ground, and tall salt-hazed glazing with a cold blue headland behind him. Shoulder-height medium close-up from three quarters, believable anatomy, soft amber dusk reflected on the brass, muted slate shadows, painterly texture and quiet concentration. Exclude electric fixtures, legible text, modern objects and 3D rendering.",
+      "reference_image_paths": [],
+      "character_ids": [
+        "C01"
+      ],
+      "character_consistency_notes": "C01 is about 50 with short graying hair, a trimmed gray beard and a charcoal wool coat.",
+      "environment_ids": [
+        "E01"
+      ],
+      "environment_consistency_notes": "E01 is a compact stone tower with tall lantern glazing and a muted slate coastal palette.",
+      "grok_animation_prompt": "Six-second slow push toward the unlit brass lamp. The keeper lowers his gaze and holds his hands still. A trace of haze passes outside the window as the reflected amber dusk dims slightly. Let attention settle on the lamp and hold the final frame. Preserve his face and clothing, brass fittings and glazing geometry.",
+      "flow_animation_prompt": "Hold the three-quarter composition and make a gentle focus pull from the keeper's profile to the unlit lamp. He tilts his chin slightly. Move only a thin layer of outdoor haze and let the dusk reflection soften. Settle on the lamp for the final beat. Lock face, coat, hands, lamp fittings and window geometry.",
+      "editing_instructions": "Hold for the six-second voice-over beat. Add the reconstruction label in the edit.",
+      "transition_instructions": "Cut from the brass reflection to the lighter edge of the archival sky.",
+      "text_overlays": [
+        "Illustrative reconstruction"
+      ],
+      "archival_reference_requirements": [],
+      "alternative_visual_treatment": "Frame the lamp alone, with the keeper outside the frame."
+    },
+    {
+      "scene_id": "S2-02",
+      "title": "A mark on the headland",
+      "recommended_clip_duration_seconds": 6,
+      "narration_duration_seconds": 6,
+      "timing_status": "estimated",
+      "start_timecode": "00:00:06.000",
+      "end_timecode": "00:00:12.000",
+      "narration": "From the water, the tower was a small mark against the headland.",
+      "visual_idea": "Use a period harbor view to show the small scale of a coastal beacon.",
+      "scene_type": "Authentic archival photograph",
+      "generation_risk": {
+        "level": "Low generation uncertainty",
+        "reason": null
+      },
+      "recommended_production_route": "Locate an authentic late-19th-century coastal harbor photograph and identify it as a comparable view.",
+      "image_generation_eligible": false,
+      "image_prompt": null,
+      "reference_image_paths": [],
+      "character_ids": [],
+      "character_consistency_notes": "No keeper is visible.",
+      "environment_ids": [],
+      "environment_consistency_notes": "The archival view depicts a comparable harbor and must be captioned with its own verified location.",
+      "grok_animation_prompt": null,
+      "flow_animation_prompt": null,
+      "editing_instructions": "Hold the approved photograph for six seconds with a slight editorial push if image resolution allows.",
+      "transition_instructions": null,
+      "text_overlays": [
+        "Verified archive caption once sourced"
+      ],
+      "archival_reference_requirements": [
+        {
+          "asset_description": "Late-19th-century harbor photograph with a distant beacon",
+          "source_url": null,
+          "provenance": null,
+          "identifier": null,
+          "rights_status": null,
+          "evidence_status": "research required",
+          "notes": "Confirm date, location, collection credit and usage rights before editing."
+        }
+      ],
+      "alternative_visual_treatment": "Use a labeled wider reconstruction of E01 if no suitable archival view is sourced. Reassess the route and eligibility before generating."
+    }
+  ]
+}
